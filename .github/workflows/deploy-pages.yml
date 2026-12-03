@@ -23,6 +23,7 @@ jobs:
           echo "48c1b8cf4f280753cd1c6ec893219d4d2d587ecbb44ea214abefdfc5bc10487e  site.zip" | sha256sum --check
           mkdir public
           unzip -q site.zip -d public
+          sed -i "s/Ta9UfhgTaV4wpLlFgBi1snkO0-PMi5yq0XPuuBzwkVU/LiSdcpsw19HS0OAkicbIWYidGIH1OKvaTATIDQZpskg/g" public/index.html
           test -f public/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
