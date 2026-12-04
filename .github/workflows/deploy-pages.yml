@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Download verified website package
         run: |
-          curl --fail --location --retry 3 --output site.zip "https://github.com/alex9364620-alt/alex-lab-releases/releases/download/v6.2/ALeX-LAB-GitHub-Pages-Sensors-FPS-2026-12-04.zip"
+          curl --http1.1 --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 300 --output site.zip "https://github.com/alex9364620-alt/alex-lab-releases/releases/download/v6.2/ALeX-LAB-GitHub-Pages-Sensors-FPS-2026-12-04.zip"
           echo "32a3ebb674613a53116daea3b76855065af4ee8f72ece73dedc3fde1d91f8d9a  site.zip" | sha256sum --check
           mkdir public
           unzip -q site.zip -d public
