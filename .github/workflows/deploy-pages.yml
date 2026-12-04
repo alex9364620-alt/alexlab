@@ -19,8 +19,8 @@ jobs:
     steps:
       - name: Download verified website package
         run: |
-          curl --http1.1 --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 300 --output site.zip "https://github.com/alex9364620-alt/alex-lab-releases/releases/download/v6.2/ALeX-LAB-GitHub-Pages-AutoUpdates-2026-12-05.zip"
-          echo "ae4fd0d15e79f8978bacee3d1ce41ca85cc3c97beef05cd109cd596e80c5a696  site.zip" | sha256sum --check
+          curl --http1.1 --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 300 --output site.zip "https://github.com/alex9364620-alt/alex-lab-releases/releases/download/v6.2/ALeX-LAB-GitHub-Pages-AutoUpdates-v2-2026-12-05.zip"
+          echo "3848031f8eab4d5fdbecc9caace78c380b0df8ca5e51658fd11e211efd67b368  site.zip" | sha256sum --check
           mkdir public
           unzip -q site.zip -d public
           test -f public/index.html
@@ -31,3 +31,4 @@ jobs:
           path: public
       - name: Deploy website
         uses: actions/deploy-pages@v4
+
