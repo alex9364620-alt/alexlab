@@ -19,8 +19,8 @@ jobs:
     steps:
       - name: Download verified website package
         run: |
-          curl --http1.1 --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 300 --output site.zip "https://github.com/alex9364620-alt/alex-lab-releases/releases/download/v6.2/ALeX-LAB-GitHub-Pages-Android-6.6.5-TLS-2026-12-05.zip"
-          echo "0c8d893964618fa6b20641b269e8fa1d126f8c2224a0c5cc840548b30a751507  site.zip" | sha256sum --check
+          curl --http1.1 --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 300 --output site.zip "https://github.com/alex9364620-alt/alex-lab-releases/releases/download/v6.2/ALeX-LAB-GitHub-Pages-Windows-6.3.2-2026-12-05.zip"
+          echo "011a6138544e9523d55b778a87117e690ce064212abda1a5bd728348bb7be9e2  site.zip" | sha256sum --check
           mkdir public
           unzip -q site.zip -d public
           test -f public/index.html
@@ -31,6 +31,10 @@ jobs:
           path: public
       - name: Deploy website
         uses: actions/deploy-pages@v4
+
+
+
+
 
 
 
