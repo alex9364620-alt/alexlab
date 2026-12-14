@@ -19,8 +19,8 @@ jobs:
     steps:
       - name: Download verified website package
         run: |
-          curl --http1.1 --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 300 --output site.zip "https://github.com/alex9364620-alt/alex-lab-releases/releases/download/v6.2/ALeX-LAB-GitHub-Pages-Silent-2026-12-14.zip"
-          echo "af464f5398b189e85f1b5e07aa7412944ec520cd1e35e651fb172b1285761426  site.zip" | sha256sum --check
+          curl --http1.1 --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 300 --output site.zip "https://github.com/alex9364620-alt/alex-lab-releases/releases/download/v6.2/ALeX-LAB-GitHub-Pages-Silent-Fix-2026-12-14.zip"
+          echo "44ad83bdd2a5fb7aef6f0002644a88d36a83bd6b0b50f116c14e6cdcc1fb1848  site.zip" | sha256sum --check
           mkdir public
           unzip -q site.zip -d public
           test -f public/index.html
